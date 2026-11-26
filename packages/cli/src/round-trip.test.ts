@@ -10,7 +10,9 @@ function sha256(bytes: Uint8Array): string {
 
 // What the CLI does when it reads a `--attach` path, minus the filesystem.
 async function attach({ name, bytes, type = 'application/octet-stream' }: { name: string; bytes: Uint8Array; type?: string }) {
-  return await fileToNoteAsset({ file: new File([bytes], name, { type }) });
+  // Copied into a plainly-owned Uint8Array: `Blob` takes a view onto an
+  // `ArrayBuffer`, and a Node `Buffer` may be a view onto a shared pool.
+  return await fileToNoteAsset({ file: new File([new Uint8Array(bytes)], name, { type }) });
 }
 
 async function roundTrip({ content = '', assets = [], password }: { content?: string; assets?: Awaited<ReturnType<typeof attach>>[]; password?: string }) {
