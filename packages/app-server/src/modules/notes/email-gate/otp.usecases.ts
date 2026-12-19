@@ -1,6 +1,5 @@
 import type { createOtpRepository } from './otp.repository';
 import * as crypto from 'node:crypto';
-import { verifyCode } from './otp.repository';
 
 export { issueOtp, verifyOtp };
 export const MAX_OTP_ATTEMPTS = 5;
@@ -57,7 +56,7 @@ async function verifyOtp({
     return { isValid: false, attemptsExceeded: true };
   }
 
-  const isValid = verifyCode(code, record.codeHash);
+  const isValid = otpRepository.verifyCode({ noteId, email, code, storedHash: record.codeHash });
 
   if (!isValid) {
     await otpRepository.incrementAttempts({ noteId, email, record });
