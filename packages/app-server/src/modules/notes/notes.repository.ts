@@ -5,6 +5,7 @@ import { isCustomError } from '../shared/errors/errors';
 import { generateId } from '../shared/utils/random';
 import { KV_VALUE_LENGTH_EXCEEDED_ERROR_CODE } from '../storage/factories/cloudflare-kv.storage';
 import { createNoteNotFoundError, createNotePayloadTooLargeError } from './notes.errors';
+import { isValidNoteId } from './notes.ids';
 import { getNoteExpirationDate } from './notes.models';
 
 export { createNoteRepository };
@@ -99,6 +100,12 @@ async function saveNote(
 }
 
 async function getNoteById({ noteId, storage }: { noteId: string; storage: Storage<DatabaseNote> }): Promise<{ note: Note }> {
+  // A malformed id is reported as "not found" on purpose: it must not become an oracle
+  // telling an attacker which storage keys exist outside the note namespace.
+  if (!isValidNoteId(noteId)) {
+    throw createNoteNotFoundError();
+  }
+
   const note = await storage.getItem(noteId);
 
   if (!note) {
@@ -114,10 +121,18 @@ async function getNoteById({ noteId, storage }: { noteId: string; storage: Stora
 }
 
 async function deleteNoteById({ noteId, storage }: { noteId: string; storage: Storage }) {
+  if (!isValidNoteId(noteId)) {
+    throw createNoteNotFoundError();
+  }
+
   await storage.removeItem(noteId, { removeMeta: true });
 }
 
 async function getNoteExists({ noteId, storage }: { noteId: string; storage: Storage }) {
+  if (!isValidNoteId(noteId)) {
+    return { noteExists: false };
+  }
+
   const noteExists = await storage.hasItem(noteId);
   return { noteExists };
 }

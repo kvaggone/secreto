@@ -8,6 +8,7 @@ type EmailGateEnv = {
   emailFrom: string;
   emailReplyTo?: string;
   unsubscribeSecret?: string;
+  otpHashSecret?: string;
   publicSiteUrl: string;
 };
 
@@ -21,6 +22,9 @@ function getEmailGateEnv(c: any): EmailGateEnv {
     emailReplyTo: env.EMAIL_REPLY_TO === 'none' ? undefined : (env.EMAIL_REPLY_TO || 'support@agg.one'),
     // Falls back to the Resend key so no extra config is required, but never to a hardcoded value.
     unsubscribeSecret: env.UNSUBSCRIBE_SECRET || env.RESEND_API_KEY || undefined,
+    // Keys the OTP digest. Falls back to the admin session secret so no extra config
+    // is required; never to a hardcoded value.
+    otpHashSecret: env.OTP_HASH_SECRET || env.ADMIN_SESSION_SECRET || undefined,
     publicSiteUrl: (env.PUBLIC_SITE_URL || 'https://secreto.info').replace(/\/$/, ''),
   };
 }

@@ -2,6 +2,7 @@ import * as crypto from 'node:crypto';
 import { z } from 'zod';
 import { getDb } from '../../db/db.client';
 import { runInBackground } from '../../shared/env/run-in-background';
+import { isValidNoteId } from '../notes.ids';
 import { createNoteRepository } from '../notes.repository';
 import { getRefreshedNote } from '../notes.usecases';
 import { sendNoAccessEmail, sendOtpEmail } from './email.services';
@@ -44,6 +45,11 @@ function registerEmailGateRoutes({ app }: { app: any }) {
   // the email gate UI without accidentally burning a one-time note.
   app.get('/api/notes/:noteId/gate-status', async (c: any) => {
     const { noteId } = c.req.param();
+
+    if (!isValidNoteId(noteId)) {
+      return c.json({ requiresEmailVerification: false });
+    }
+
     const storage = c.get('storage');
     const rawNote = await (storage as any).getItem(noteId);
 
@@ -96,7 +102,7 @@ function registerEmailGateRoutes({ app }: { app: any }) {
       return c.json({ sent: true });
     }
 
-    const otpRepository = createOtpRepository({ storage });
+    const otpRepository = createOtpRepository({ storage, hashSecret: env.otpHashSecret });
     const { code } = await issueOtp({ otpRepository, noteId, email: normalizedEmail });
 
     // Fire-and-forget — do not expose email service errors to the caller
@@ -115,7 +121,13 @@ function registerEmailGateRoutes({ app }: { app: any }) {
     }
 
     const { noteId } = c.req.param();
+
+    if (!isValidNoteId(noteId)) {
+      return c.json({ error: { code: 'note.not_found', message: 'Note not found.' } }, 404);
+    }
+
     const { email, code } = parsed.data;
+    const env = getEmailGateEnv(c);
     const storage = c.get('storage');
     const rawNote = await (storage as any).getItem(noteId);
 
@@ -124,7 +136,7 @@ function registerEmailGateRoutes({ app }: { app: any }) {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
-    const otpRepository = createOtpRepository({ storage });
+    const otpRepository = createOtpRepository({ storage, hashSecret: env.otpHashSecret });
 
     const { isValid, attemptsExceeded } = await verifyOtp({
       otpRepository,
