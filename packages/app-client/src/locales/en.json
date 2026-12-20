@@ -60,7 +60,7 @@
       "unauthorized": "You are not authorized to create notes. Please login and try again.",
       "api-not-found": "The API endpoint is not found. The server may not be configured correctly.",
       "unknown": "An error occurred while creating the note, please try again.",
-      "email-suppressed": "The recipient {{ email }} chose “stop emailing me” and opted out of these notes, so this address can't be used. To re-enable it, they must email support@agg.one from this address."
+      "email-suppressed": "The recipient {{ email }} chose “stop emailing me” and opted out of these notes, so this address can't be used. To re-enable it, they must email support@secreto.info from this address."
     },
     "share": {
       "button": "Share note",

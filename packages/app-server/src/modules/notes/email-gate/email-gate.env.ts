@@ -19,7 +19,7 @@ function getEmailGateEnv(c: any): EmailGateEnv {
     resendApiKey: env.RESEND_API_KEY || undefined,
     emailFrom: env.EMAIL_FROM || 'SECRETO.INFO <noreply@secreto.info>',
     // 'none' omits the Reply-To header entirely.
-    emailReplyTo: env.EMAIL_REPLY_TO === 'none' ? undefined : (env.EMAIL_REPLY_TO || 'support@agg.one'),
+    emailReplyTo: env.EMAIL_REPLY_TO === 'none' ? undefined : (env.EMAIL_REPLY_TO || 'support@secreto.info'),
     // Falls back to the Resend key so no extra config is required, but never to a hardcoded value.
     unsubscribeSecret: env.UNSUBSCRIBE_SECRET || env.RESEND_API_KEY || undefined,
     // Keys the OTP digest. Falls back to the admin session secret so no extra config
