@@ -1,3 +1,8 @@
+import { formatBytes, safely, safelySync } from '@corentinth/chisels';
+import { decryptNote, noteAssetsToFiles, parseNoteUrlHashFragment } from '@secreto/lib';
+import { useLocation, useNavigate, useParams } from '@solidjs/router';
+import JSZip from 'jszip';
+import { type Component, createEffect, createSignal, type JSX, Match, onCleanup, onMount, Show, Switch } from 'solid-js';
 import { authStore } from '@/modules/auth/auth.store';
 import { getFileIcon } from '@/modules/files/files.models';
 import { useI18n } from '@/modules/i18n/i18n.provider';
@@ -8,11 +13,6 @@ import { Alert, AlertDescription } from '@/modules/ui/components/alert';
 import { Button } from '@/modules/ui/components/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/modules/ui/components/card';
 import { TextField, TextFieldLabel, TextFieldRoot } from '@/modules/ui/components/textfield';
-import { formatBytes, safely, safelySync } from '@corentinth/chisels';
-import { decryptNote, noteAssetsToFiles, parseNoteUrlHashFragment } from '@secreto/lib';
-import { useLocation, useNavigate, useParams } from '@solidjs/router';
-import JSZip from 'jszip';
-import { type Component, createEffect, createSignal, type JSX, Match, onCleanup, onMount, Show, Switch } from 'solid-js';
 import {
   fetchNoteById,
   fetchNoteExists,
@@ -221,6 +221,11 @@ const EmailGateForm: Component<{
 
 export const ViewNotePage: Component = () => {
   const params = useParams();
+  // The route is `/:noteId`, so in practice the parameter is always there.
+  // Since router 0.16 it is typed as possibly absent — rightly, since a route
+  // parameter can be — so it is read in one place and a link without an id is
+  // reported like any other unusable link, instead of fetching "undefined".
+  const noteId = () => params.noteId ?? '';
   const location = useLocation();
   const [isPasswordEntered, setIsPasswordEntered] = createSignal(false);
   const [getError, setError] = createSignal<{ title: string; description: string; action?: JSX.Element } | null>(null);
@@ -403,7 +408,7 @@ export const ViewNotePage: Component = () => {
     setIsDeletedAfterReading(isDeletedAfterReading);
     setEncryptionKey(encryptionKey);
 
-    if (!encryptionKey) {
+    if (!encryptionKey || !noteId()) {
       setError({
         title: t('view.error.invalid-url.title'),
         description: t('view.error.invalid-url.description'),
@@ -413,7 +418,7 @@ export const ViewNotePage: Component = () => {
 
     if (isDeletedAfterReading) {
       // For burn-after-reading notes, first check for email gate WITHOUT burning.
-      const [gateStatus] = await safely(fetchNoteGateStatus({ noteId: params.noteId }));
+      const [gateStatus] = await safely(fetchNoteGateStatus({ noteId: noteId() }));
 
       if (gateStatus?.requiresEmailVerification) {
         setRequiresEmailVerification(true);
@@ -421,7 +426,7 @@ export const ViewNotePage: Component = () => {
       }
 
       // No email gate — proceed with the existing burn-after-reading confirmation flow.
-      const [noteExistsResult, noteExistsError] = await safely(fetchNoteExists({ noteId: params.noteId }));
+      const [noteExistsResult, noteExistsError] = await safely(fetchNoteExists({ noteId: noteId() }));
 
       if (noteExistsError) {
         setError({
@@ -444,7 +449,7 @@ export const ViewNotePage: Component = () => {
       await warnForNoteDeletion();
     }
 
-    const [fetchedNote, fetchError] = await safely(fetchNoteById({ noteId: params.noteId }));
+    const [fetchedNote, fetchError] = await safely(fetchNoteById({ noteId: noteId() }));
 
     if (isRateLimitError({ error: fetchError })) {
       setError({
@@ -588,7 +593,7 @@ export const ViewNotePage: Component = () => {
 
         <Match when={getRequiresEmailVerification()}>
           <EmailGateForm
-            noteId={params.noteId}
+            noteId={noteId()}
             onComplete={handleEmailGateSuccess}
             onError={err => setError({ ...err })}
           />

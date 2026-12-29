@@ -1,9 +1,9 @@
-import { useI18n } from '@/modules/i18n/i18n.provider';
-import { Alert, AlertDescription } from '@/modules/ui/components/alert';
-import { Button } from '@/modules/ui/components/button';
 import { safely } from '@corentinth/chisels';
 import { A } from '@solidjs/router';
 import { type Component, createResource, createSignal, Match, Show, Switch } from 'solid-js';
+import { useI18n } from '@/modules/i18n/i18n.provider';
+import { Alert, AlertDescription } from '@/modules/ui/components/alert';
+import { Button } from '@/modules/ui/components/button';
 import { fetchAdminSession, fetchAdminStats, logoutAdmin } from '../admin.services';
 import { AdminLoginForm } from '../components/admin-login-form';
 import { AdminKpiCards, NotesDailyChart } from '../components/admin-stats';
