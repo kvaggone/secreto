@@ -486,8 +486,8 @@ async function getNote(noteUrl: string, opts: GetOptions): Promise<void> {
 
     const selectedIndexes = opts.attachment
       ? names
-        .map((name, index) => (name === opts.attachment || attachmentFileName(assets[index]) === opts.attachment ? index : -1))
-        .filter(index => index !== -1)
+          .map((name, index) => (name === opts.attachment || attachmentFileName(assets[index]) === opts.attachment ? index : -1))
+          .filter(index => index !== -1)
       : assets.map((_, index) => index);
 
     if (selectedIndexes.length === 0) {

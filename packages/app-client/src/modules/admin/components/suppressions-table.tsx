@@ -1,11 +1,11 @@
+import { safely } from '@corentinth/chisels';
+import { type Component, createEffect, createResource, createSignal, For, on, onCleanup, Show } from 'solid-js';
 import { useI18n } from '@/modules/i18n/i18n.provider';
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/modules/ui/components/alert-dialog';
 import { Button } from '@/modules/ui/components/button';
 import { Card } from '@/modules/ui/components/card';
 import { toast } from '@/modules/ui/components/sonner';
 import { TextField, TextFieldLabel, TextFieldRoot } from '@/modules/ui/components/textfield';
-import { safely } from '@corentinth/chisels';
-import { type Component, createEffect, createResource, createSignal, For, on, onCleanup, Show } from 'solid-js';
 import { fetchSuppressions, removeSuppression } from '../admin.services';
 
 const PAGE_SIZE = 20;

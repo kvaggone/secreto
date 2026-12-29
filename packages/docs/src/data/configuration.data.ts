@@ -4,9 +4,6 @@ import { createMarkdownRenderer, type SiteConfig } from 'vitepress';
 
 import { configDefinition } from '../../../app-server/src/modules/app/config/config';
 
-const config = globalThis.VITEPRESS_CONFIG as SiteConfig;
-const md = await createMarkdownRenderer(config.srcDir, config.markdown, config.site.base, config.logger);
-
 function walk(configDefinition: ConfigDefinition, path: string[] = []): (ConfigDefinitionElement & { path: string[] })[] {
   return Object
     .entries(configDefinition)
@@ -54,7 +51,13 @@ const mdTable = [
 
 export default {
   watch: ['../../../app-server/src/modules/app/config/config.ts'],
+  // The renderer is built here rather than at module level: VitePress calls
+  // `load` when it needs the data, and a top-level await makes this module's
+  // evaluation block on it for every importer.
   async load() {
+    const config = globalThis.VITEPRESS_CONFIG as SiteConfig;
+    const md = await createMarkdownRenderer(config.srcDir, config.markdown, config.site.base, config.logger);
+
     return md.render(mdTable);
   },
 };
