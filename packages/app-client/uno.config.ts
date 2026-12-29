@@ -7,7 +7,9 @@ import {
   transformerDirectives,
   transformerVariantGroup,
 } from 'unocss';
-import presetAnimations from 'unocss-preset-animations';
+// Named since 1.2: the package dropped its default export, and importing it
+// as one silently yields undefined under a bundler that tolerates it.
+import { presetAnimations } from 'unocss-preset-animations';
 import { iconByFileType } from './src/modules/files/files.models';
 
 export default defineConfig({

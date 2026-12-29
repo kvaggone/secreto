@@ -1,9 +1,9 @@
 import type { AlertDialogContentProps, AlertDialogDescriptionProps, AlertDialogTitleProps } from '@kobalte/core/alert-dialog';
 import type { PolymorphicProps } from '@kobalte/core/polymorphic';
 import type { ComponentProps, ParentProps, ValidComponent } from 'solid-js';
-import { cn } from '@/modules/shared/style/cn';
 import { AlertDialog as AlertDialogPrimitive } from '@kobalte/core/alert-dialog';
 import { splitProps } from 'solid-js';
+import { cn } from '@/modules/shared/style/cn';
 
 export const AlertDialog = AlertDialogPrimitive;
 

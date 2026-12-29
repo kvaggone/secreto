@@ -1,5 +1,5 @@
-import { TextField } from '@/modules/ui/components/textfield';
 import { type Component, createSignal, For } from 'solid-js';
+import { TextField } from '@/modules/ui/components/textfield';
 
 const MAX_EMAILS = 20;
 

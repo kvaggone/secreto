@@ -1,7 +1,7 @@
 import type { AdminStats } from '../admin.services';
+import { type Component, For, Show } from 'solid-js';
 import { useI18n } from '@/modules/i18n/i18n.provider';
 import { Card } from '@/modules/ui/components/card';
-import { type Component, For, Show } from 'solid-js';
 
 const KpiCard: Component<{ label: string; value: number | null | undefined; hint?: string }> = props => (
   <Card class="p-4 shadow-none">
