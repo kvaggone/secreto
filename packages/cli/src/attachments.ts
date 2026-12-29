@@ -22,7 +22,10 @@ export type { NoteAsset };
 // shape upstream fails the tests rather than drifting silently.
 type NoteAsset = {
   metadata: { type: string; [key: string]: unknown };
-  content: Uint8Array;
+  // Narrowed like the library's own: WebCrypto and Blob take a view onto an
+  // `ArrayBuffer`, not onto any `ArrayBufferLike`. Keeping this wider made the
+  // two types stop matching the moment the library named its backing store.
+  content: Uint8Array<ArrayBuffer>;
 };
 
 // The web app stores every attachment with metadata.type === 'file'. Anything
