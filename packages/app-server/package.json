@@ -33,7 +33,7 @@
     "@secreto/lib": "workspace:*",
     "bcryptjs": "^2.4.3",
     "date-fns": "^4.4.0",
-    "figue": "^2.2.3",
+    "figue": "^3.3.0",
     "hono": "^4.13.28",
     "lodash-es": "^4.18.1",
     "node-cron": "^3.0.3",
@@ -41,7 +41,7 @@
     "postgres": "^3.4.12",
     "ulid-workers": "^2.1.0",
     "unstorage": "^1.17.6",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@antfu/eslint-config": "catalog:",
