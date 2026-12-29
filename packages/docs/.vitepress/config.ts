@@ -64,6 +64,7 @@ export default defineConfig({
         text: 'Secreto',
         items: [
           { text: 'Introduction', link: '/' },
+          { text: 'Using Secreto day to day', link: '/guide/everyday-use' },
           { text: 'How it works?', link: '/how-it-works' },
         ],
       },
@@ -82,6 +83,14 @@ export default defineConfig({
         items: [
           { text: 'CLI', link: '/integrations/cli' },
           { text: 'NPM package', link: '/integrations/npm-package' },
+          { text: 'Versioning', link: '/integrations/versioning' },
+        ],
+      },
+      {
+        text: 'Resources',
+        items: [
+          { text: 'Brand kit', link: '/resources/brand-kit' },
+          { text: 'Language and i18n', link: '/resources/i18n' },
         ],
       },
     ],

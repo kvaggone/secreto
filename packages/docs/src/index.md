@@ -21,4 +21,8 @@ outline: deep
 
 ## Get Started
 
-Try it at [secreto.info](https://secreto.info) or [self-host your own instance](./self-hosting/docker).
+Try it at [secreto.info](https://secreto.info) — nothing to install, nothing to sign up for.
+
+To make it part of how you hand secrets around, read [Using Secreto day to day](./guide/everyday-use): choosing an expiry, sending files, wiring it into scripts, and the mistakes worth knowing about in advance.
+
+To run it yourself, [self-host your own instance](./self-hosting/docker).
