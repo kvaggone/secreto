@@ -180,7 +180,7 @@ function registerEmailGateRoutes({ app }: { app: any }) {
       return c.html(
         unsubscribePage({
           title: 'Invalid link',
-          message: 'This unsubscribe link is invalid or has expired. If you keep receiving unwanted emails, contact support@agg.one.',
+          message: 'This unsubscribe link is invalid or has expired. If you keep receiving unwanted emails, contact support@secreto.info.',
         }),
         400,
       );
@@ -192,7 +192,7 @@ function registerEmailGateRoutes({ app }: { app: any }) {
       return c.html(
         unsubscribePage({
           title: 'Something went wrong',
-          message: 'We could not record your opt-out right now. Please try again later or contact support@agg.one.',
+          message: 'We could not record your opt-out right now. Please try again later or contact support@secreto.info.',
         }),
         500,
       );
@@ -201,7 +201,7 @@ function registerEmailGateRoutes({ app }: { app: any }) {
     return c.html(
       unsubscribePage({
         title: 'You\'re unsubscribed',
-        message: 'All good — we won\'t send access codes to this address anymore, and it can no longer be used as a note recipient. If you believe this was a mistake, contact support@agg.one.',
+        message: 'All good — we won\'t send access codes to this address anymore, and it can no longer be used as a note recipient. If you believe this was a mistake, contact support@secreto.info.',
       }),
     );
   });
