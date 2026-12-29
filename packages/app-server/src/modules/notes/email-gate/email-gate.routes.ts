@@ -33,7 +33,7 @@ const verifyCodeSchema = z.object({
   code: z.string().length(6),
 });
 
-async function parseBody(c: any, schema: z.ZodTypeAny) {
+async function parseBody<Schema extends z.ZodType>(c: any, schema: Schema) {
   const raw = await c.req.json().catch(() => null);
   return schema.safeParse(raw);
 }
