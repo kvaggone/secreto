@@ -49,7 +49,7 @@
     "@types/lodash-es": "^4.17.12",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "dotenv": "^16.4.5",
+    "dotenv": "^16.6.1",
     "eslint": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
